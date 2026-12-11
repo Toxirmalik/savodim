@@ -4,610 +4,802 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SAVODIM — Arab tilini noldan o‘rganish kitobi (216 bet)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <meta
+    name="description"
+    content="SAVODIM — arab tilini noldan A+ gacha o‘rgatuvchi 216 betlik A4 kitob. 100 dan ortiq video va audio darslar, QR kodli qo‘shimcha materiallar, lotin va kirill talqinlar."
+  />
   <style>
+    :root {
+      --bg: #f6f8f6;
+      --surface: #ffffff;
+      --text: #122119;
+      --muted: #4a5f54;
+      --green: #0f5c3e;
+      --green-dark: #093d28;
+      --green-soft: #e6f2ec;
+      --gold: #d49b27;
+      --gold-soft: #fff5dc;
+      --border: #dce6e0;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
     }
-    .font-arabic {
-      font-family: 'Amiri', serif;
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
-    /* Ornate Islamic geometric pattern overlay for the book cover */
-    .islamic-pattern {
-      background-color: #07291c;
-      background-image: 
-        radial-gradient(circle at 25% 25%, rgba(212, 155, 39, 0.14) 2px, transparent 2px),
-        radial-gradient(circle at 75% 75%, rgba(212, 155, 39, 0.14) 2px, transparent 2px),
-        linear-gradient(45deg, rgba(15, 92, 62, 0.35) 25%, transparent 25%),
-        linear-gradient(-45deg, rgba(15, 92, 62, 0.35) 25%, transparent 25%);
-      background-size: 36px 36px;
+
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
-    .emerald-cover {
-      background: linear-gradient(145deg, #0d5c3e 0%, #073824 65%, #042417 100%);
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 14px;
+      flex-wrap: wrap;
     }
-    /* Subtle 3D book spine effect */
-    .book-spine {
-      box-shadow: 
-        inset 12px 0 20px rgba(0, 0, 0, 0.45),
-        inset 3px 0 4px rgba(255, 255, 255, 0.18),
-        inset -2px 0 6px rgba(0, 0, 0, 0.3),
-        0 22px 45px -10px rgba(7, 41, 28, 0.45);
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--green);
+      font-weight: 800;
+      font-size: 1.25rem;
     }
-    .book-pages-edge {
-      background: repeating-linear-gradient(
-        90deg,
-        #f5f2eb 0px,
-        #f5f2eb 2px,
-        #dfd9cc 2px,
-        #dfd9cc 3px
-      );
+
+    .brand-badge {
+      background: var(--green);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--green);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--green-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--green);
+      border: 1.5px solid var(--green);
+    }
+
+    .btn-outline:hover {
+      background: var(--green-soft);
+    }
+
+    .hero {
+      padding: 46px 0 36px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .top-pill {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.5px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      line-height: 1.15;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      display: inline-block;
+      background: var(--green-dark);
+      color: #fff;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+
+    .hero-level {
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .switch-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .switch-btn.active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .feature-list li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .f-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--green);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .f-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .f-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .learn-box {
+      background: var(--green);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+
+    .learn-box h2 {
+      font-size: 1rem;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .learn-list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.95rem;
+    }
+
+    .book-showcase {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 14px 32px rgba(15, 92, 62, 0.1);
+      text-align: center;
+    }
+
+    .book-img-wrap {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(155deg, #0d5c3e, #062b1c);
+      min-height: 410px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 22px;
+      color: #fff;
+    }
+
+    .book-img-wrap img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .book-fallback {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .book-img-wrap.has-photo .book-fallback {
+      display: none;
+    }
+
+    .book-meta-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .pages-coin {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      color: #7c5300;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    section {
+      padding: 42px 0;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      color: var(--green-dark);
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .card h3 {
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+      color: var(--green-dark);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .tag-soon {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--gold-soft);
+      color: #7c5300;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    .tg-preview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .tg-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tg-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tg-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #2481cc;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .tg-ready-pill {
+      background: var(--green);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .tg-bubble {
+      background: var(--green-soft);
+      border: 1px solid #cce3d7;
+      border-radius: 12px;
+      padding: 14px;
+      white-space: pre-line;
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .copy-btn {
+      background: none;
+      border: none;
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .copy-btn:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .grid-3, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 1.9rem;
+      }
+      .nav-links {
+        display: none;
+      }
     }
   </style>
 </head>
-<body class="bg-[#f6f8f6] text-[#122119] antialiased selection:bg-[#0f5c3e] selection:text-white">
-
-  <!-- Sticky Header -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#dce6e0]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <!-- Brand -->
-      <a href="#" class="flex items-center gap-2.5 group">
-        <div class="w-9 h-9 rounded-xl bg-[#0f5c3e] text-white flex items-center justify-center font-arabic text-xl font-bold shadow-sm group-hover:bg-[#093d28] transition">
-          ض
-        </div>
-        <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
-          <span class="font-black text-xl tracking-tight text-[#093d28]">SAVODIM</span>
-          <span class="inline-block w-fit bg-[#0f5c3e] text-white text-[10px] sm:text-xs font-extrabold px-2.5 py-0.5 rounded-full tracking-wide">
-            ENG OSON USULDA
-          </span>
-        </div>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span>SAVODIM</span>
+        <span class="brand-badge">ENG OSON USULDA</span>
       </a>
-
-      <!-- Navigation Links -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-[#122119]">
-        <a href="#afzalliklar" class="hover:text-[#0f5c3e] transition">Afzalliklar</a>
-        <a href="#darslar" class="hover:text-[#0f5c3e] transition">Onlayn darslar</a>
-        <a href="#boglanish" class="hover:text-[#0f5c3e] transition">Muallif bilan aloqa</a>
+      <nav class="nav-links">
+        <a href="#imkoniyatlar">Afzalliklar</a>
+        <a href="#darslar">Onlayn darslar</a>
+        <a href="#boglanish">Muallif bilan aloqa</a>
       </nav>
-
-      <!-- Order Button -->
-      <a href="#boglanish" class="inline-flex items-center justify-center bg-[#0f5c3e] hover:bg-[#093d28] text-white text-xs sm:text-sm font-bold px-4 sm:px-5 py-2.5 rounded-xl shadow-sm transition active:scale-[0.98]">
-        Kitobga buyurtma
-      </a>
+      <a class="btn" href="#boglanish">Kitobga buyurtma</a>
     </div>
   </header>
 
-  <!-- Main Content -->
   <main>
-    <!-- Hero Section -->
-    <section class="py-8 sm:py-12 lg:py-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        
-        <!-- Left Column: Title, Toggle, Features & Checklist -->
-        <div class="lg:col-span-7 space-y-6">
-          <div>
-            <div class="inline-flex items-center gap-2 bg-[#0f5c3e] text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full tracking-wider uppercase mb-3 shadow-sm">
-              <span>ENG OSON USULDA</span>
-              <span class="opacity-60">•</span>
-              <span class="text-[#ffd97d]">216 BETLIK</span>
-            </div>
+    <div class="container hero">
+      <div>
+        <span class="top-pill">ENG OSON USULDA • 216 BETLIK</span>
+        <h1>ARAB TILINI</h1>
+        <div class="hero-sub">NOLDAN O‘RGANING!</div>
+        <p class="hero-level">Boshlang‘ich arab tili 0 dan A+ gacha</p>
 
-            <h1 class="text-4xl sm:text-5xl font-black tracking-tight text-[#093d28] leading-[1.08] mb-2.5">
-              ARAB TILINI
-            </h1>
-            <div class="inline-block bg-[#093d28] text-white font-extrabold text-lg sm:text-2xl px-4 py-1.5 rounded-xl tracking-wide shadow-sm mb-3">
-              NOLDAN O‘RGANING!
-            </div>
-            <p class="text-base sm:text-lg font-semibold text-[#4a5f54]">
-              Boshlang‘ich arab tili 0 dan A+ gacha
-            </p>
-          </div>
-
-          <!-- Script Toggle Buttons -->
-          <div class="bg-white p-2 rounded-2xl border border-[#dce6e0] inline-flex flex-wrap items-center gap-2 shadow-sm" role="group" aria-label="Talqin turini tanlash">
-            <span class="text-xs font-bold text-[#4a5f54] px-2">Yozuv talqini:</span>
-            <button
-              type="button"
-              id="btnLatin"
-              onclick="setScript('latin')"
-              class="px-4 py-2 rounded-xl text-sm font-bold transition bg-[#0f5c3e] text-white shadow-sm cursor-pointer"
-            >
-              Lotin yozuvida
-            </button>
-            <button
-              type="button"
-              id="btnCyrillic"
-              onclick="setScript('cyrillic')"
-              class="px-4 py-2 rounded-xl text-sm font-bold transition bg-[#f6f8f6] text-[#122119] hover:bg-[#e6f2ec] cursor-pointer"
-            >
-              Kirill yozuvida
-            </button>
-          </div>
-
-          <!-- 6 Feature Cards -->
-          <div id="afzalliklar" class="grid grid-cols-1 sm:grid-cols-2 gap-3 scroll-mt-24">
-            <!-- Card 1 -->
-            <div class="bg-white border border-[#dce6e0] rounded-2xl p-3.5 flex items-center gap-3.5 shadow-xs hover:border-[#0f5c3e]/40 transition">
-              <div class="w-11 h-11 rounded-xl bg-[#0f5c3e] text-white flex items-center justify-center font-black text-sm shrink-0">
-                A4
-              </div>
-              <div>
-                <div class="font-extrabold text-sm text-[#122119]">KATTA FORMAT (A4)</div>
-                <div class="text-xs text-[#4a5f54]">qulay va yirik shrift</div>
-              </div>
-            </div>
-
-            <!-- Card 2 -->
-            <div class="bg-white border border-[#dce6e0] rounded-2xl p-3.5 flex items-center gap-3.5 shadow-xs hover:border-[#0f5c3e]/40 transition">
-              <div class="w-11 h-11 rounded-xl bg-[#0f5c3e] text-white flex items-center justify-center font-black text-sm shrink-0">
-                216
-              </div>
-              <div>
-                <div class="font-extrabold text-sm text-[#122119]">216 BETLIK</div>
-                <div class="text-xs text-[#4a5f54]">to‘liq qo‘llanma</div>
-              </div>
-            </div>
-
-            <!-- Card 3 (Dynamic Latin/Cyrillic) -->
-            <div id="scriptFeatureCard" class="bg-white border-2 border-[#0f5c3e]/30 rounded-2xl p-3.5 flex items-center gap-3.5 shadow-xs transition">
-              <div class="w-11 h-11 rounded-xl bg-[#0f5c3e] text-[#ffd97d] flex items-center justify-center font-arabic text-2xl font-bold shrink-0">
-                ض
-              </div>
-              <div>
-                <div id="scriptTitle" class="font-extrabold text-sm text-[#093d28]">LOTIN YOZUVDA</div>
-                <div class="text-xs text-[#4a5f54]">tushuntirilgan</div>
-              </div>
-            </div>
-
-            <!-- Card 4 -->
-            <div class="bg-white border border-[#dce6e0] rounded-2xl p-3.5 flex items-center gap-3.5 shadow-xs hover:border-[#0f5c3e]/40 transition">
-              <div class="w-11 h-11 rounded-xl bg-[#0f5c3e] text-white flex items-center justify-center font-bold text-base shrink-0">
-                ▶
-              </div>
-              <div>
-                <div class="font-extrabold text-sm text-[#122119]">100 DAN ORTIQ</div>
-                <div class="text-xs text-[#4a5f54]">video va audio darslar</div>
-              </div>
-            </div>
-
-            <!-- Card 5 -->
-            <div class="bg-white border border-[#dce6e0] rounded-2xl p-3.5 flex items-center gap-3.5 shadow-xs hover:border-[#0f5c3e]/40 transition">
-              <div class="w-11 h-11 rounded-xl bg-[#0f5c3e] text-white flex items-center justify-center font-black text-xs shrink-0">
-                QR
-              </div>
-              <div>
-                <div class="font-extrabold text-sm text-[#122119]">QR KOD ORQALI</div>
-                <div class="text-xs text-[#4a5f54]">qo‘shimcha materiallar</div>
-              </div>
-            </div>
-
-            <!-- Card 6 -->
-            <div class="bg-white border border-[#dce6e0] rounded-2xl p-3.5 flex items-center gap-3.5 shadow-xs hover:border-[#0f5c3e]/40 transition">
-              <div class="w-11 h-11 rounded-xl bg-[#0f5c3e] text-white flex items-center justify-center font-bold text-base shrink-0">
-                ✓
-              </div>
-              <div>
-                <div class="font-extrabold text-sm text-[#122119]">MUSTAQIL O‘RGANISH</div>
-                <div class="text-xs text-[#4a5f54]">uchun eng yaxshi tanlov</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Green "Nima o'rganasiz?" Box -->
-          <div class="bg-gradient-to-br from-[#0f5c3e] to-[#093d28] text-white rounded-2xl p-5 sm:p-6 shadow-md">
-            <h2 class="text-base sm:text-lg font-extrabold tracking-wide uppercase mb-3 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-[#ffd97d]"></span>
-              Nima o‘rganasiz?
-            </h2>
-            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm sm:text-[15px] font-medium text-white/95">
-              <li class="flex items-center gap-2">
-                <span class="text-[#ffd97d] font-bold">✓</span> Arab harflari va talaffuzi
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-[#ffd97d] font-bold">✓</span> O‘qish va yozish
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-[#ffd97d] font-bold">✓</span> Boshlang‘ich grammatika
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-[#ffd97d] font-bold">✓</span> So‘z boyligini oshirish
-              </li>
-              <li class="flex items-center gap-2 sm:col-span-2">
-                <span class="text-[#ffd97d] font-bold">✓</span> Amaliy mashqlar va testlar
-              </li>
-            </ul>
-          </div>
-
-          <!-- CTA Buttons -->
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="#boglanish" class="bg-[#0f5c3e] hover:bg-[#093d28] text-white font-bold px-6 py-3.5 rounded-xl shadow-sm transition">
-              Muallif bilan bog‘lanish
-            </a>
-            <a href="#darslar" class="bg-white hover:bg-[#e6f2ec] text-[#0f5c3e] border-2 border-[#0f5c3e] font-bold px-6 py-3 rounded-xl transition">
-              Onlayn darslar (tez kunda)
-            </a>
-          </div>
+        <div class="switch-row" aria-label="Talqin turini tanlash">
+          <button type="button" class="switch-btn active" id="btnLatin" onclick="setScript('latin')">
+            Lotin yozuvida
+          </button>
+          <button type="button" class="switch-btn" id="btnCyrillic" onclick="setScript('cyrillic')">
+            Kirill yozuvida
+          </button>
         </div>
 
-        <!-- Right Column: Book Cover Showcase -->
-        <div class="lg:col-span-5 lg:sticky lg:top-24">
-          <div class="bg-white border border-[#dce6e0] rounded-3xl p-5 sm:p-6 shadow-lg">
-            <!-- Top Ribbon -->
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-[#0f5c3e] bg-[#e6f2ec] px-3 py-1 rounded-full">
-                Mualliflik qo‘llanmasi
-              </span>
-              <span class="inline-flex items-center gap-1.5 bg-[#fff5dc] border border-[#d49b27] text-[#7c5300] font-extrabold text-xs px-3 py-1 rounded-full shadow-2xs">
-                <span>★</span> 216 BETLIK
-              </span>
+        <ul class="feature-list" id="imkoniyatlar">
+          <li>
+            <span class="f-icon">A4</span>
+            <div>
+              <div class="f-title">KATTA FORMAT (A4)</div>
+              <div class="f-desc">qulay va yirik shrift</div>
             </div>
-
-            <!-- 3D Book Mockup Stage -->
-            <div class="relative py-4 px-3 sm:px-6 bg-gradient-to-b from-[#f3f6f4] to-[#e7ede9] rounded-2xl flex items-center justify-center overflow-hidden">
-              <!-- Decorative Top Right Seal -->
-              <div class="absolute top-3 right-3 bg-[#093d28] text-white text-[10px] font-extrabold px-2.5 py-1.5 rounded-b-xl shadow-md text-center leading-tight z-20 border-t-2 border-[#d49b27]">
-                ENG OSON<br/>USULDA
-              </div>
-
-              <!-- Book Body + Page Thickness -->
-              <div class="relative flex items-stretch w-full max-w-[295px] aspect-[3/4.15] transition-all duration-300" id="bookMockupContainer">
-                <!-- Front Cover -->
-                <div id="bookCoverSurface" class="emerald-cover book-spine relative flex-1 rounded-l-md rounded-r-sm p-6 flex flex-col justify-between text-white overflow-hidden border-y border-l border-[#d49b27]/40 transition-all duration-300">
-                  <!-- Subtle decorative frame lines -->
-                  <div class="absolute inset-3 border border-[#d49b27]/25 rounded-sm pointer-events-none"></div>
-
-                  <!-- Top Cover Text -->
-                  <div class="relative z-10 pt-2">
-                    <div id="coverMainTitle" class="text-4xl sm:text-[42px] font-black tracking-tight leading-none drop-shadow-sm">
-                      Savodim
-                    </div>
-                    <div class="mt-2.5 inline-block bg-[#157a54]/90 border border-[#59b892]/40 px-3 py-1 rounded-r-full rounded-l-sm">
-                      <span id="coverTagline" class="text-xs sm:text-sm italic font-semibold text-[#e6f7ef]">
-                        bilan hammasi oson!
-                      </span>
-                    </div>
-                  </div>
-
-                  <!-- Center Large Arabic Letter ض -->
-                  <div class="relative z-10 flex items-center justify-end pr-2 my-auto">
-                    <div class="relative">
-                      <span class="font-arabic text-[105px] sm:text-[120px] leading-none text-[#f2b938] drop-shadow-[0_6px_14px_rgba(0,0,0,0.45)] select-none">
-                        ض
-                      </span>
-                    </div>
-                  </div>
-
-                  <!-- Bottom Arabic Title & Gold Trim -->
-                  <div class="relative z-10">
-                    <div class="border-t border-[#d49b27]/40 pt-2.5 flex items-end justify-between">
-                      <span class="font-arabic text-3xl sm:text-4xl font-bold tracking-wider text-[#f2b938]">
-                        سَوَادِي
-                      </span>
-                      <span class="text-[10px] font-bold uppercase tracking-widest text-white/70">
-                        A4 • 216 bet
-                      </span>
-                    </div>
-                  </div>
-
-                  <!-- Bottom Gold Foil Band -->
-                  <div class="absolute bottom-0 inset-x-0 h-2.5 bg-gradient-to-r from-[#b88019] via-[#f6cb63] to-[#b88019]"></div>
-                </div>
-
-                <!-- Right Book Pages Edge -->
-                <div class="w-3.5 book-pages-edge rounded-r-md border-y border-r border-[#c8c0b0] shadow-md"></div>
-              </div>
-
-              <!-- Gold Circular Stamp -->
-              <div class="absolute bottom-3 right-3 w-16 h-16 rounded-full bg-gradient-to-br from-[#f8d36c] via-[#d99b26] to-[#9e6b0d] p-1 shadow-lg z-20 flex items-center justify-center">
-                <div class="w-full h-full rounded-full border border-[#593a00]/40 flex flex-col items-center justify-center text-[#2e1d00] leading-tight">
-                  <span class="text-sm font-black">216</span>
-                  <span class="text-[9px] font-extrabold tracking-tight">BETLIK</span>
-                </div>
-              </div>
+          </li>
+          <li>
+            <span class="f-icon">216</span>
+            <div>
+              <div class="f-title">216 BETLIK</div>
+              <div class="f-desc">to‘liq qo‘llanma</div>
             </div>
-
-            <!-- Edition Indicator Footer -->
-            <div class="mt-4 pt-3.5 border-t border-[#dce6e0] flex items-center justify-between gap-2 text-xs sm:text-sm">
-              <span id="activeEditionLabel" class="text-[#4a5f54]">
-                Tanlangan talqin: <strong class="text-[#093d28]">Lotin yozuvida</strong>
-              </span>
-              <span class="text-[#0f5c3e] font-bold">0 → A+</span>
+          </li>
+          <li>
+            <span class="f-icon" id="scriptIcon">ض</span>
+            <div>
+              <div class="f-title" id="scriptTitle">LOTIN YOZUVDA</div>
+              <div class="f-desc">tushuntirilgan</div>
             </div>
-          </div>
+          </li>
+          <li>
+            <span class="f-icon">▶</span>
+            <div>
+              <div class="f-title">100 DAN ORTIQ</div>
+              <div class="f-desc">video va audio darslar</div>
+            </div>
+          </li>
+          <li>
+            <span class="f-icon">QR</span>
+            <div>
+              <div class="f-title">QR KOD ORQALI</div>
+              <div class="f-desc">qo‘shimcha materiallar</div>
+            </div>
+          </li>
+          <li>
+            <span class="f-icon">✓</span>
+            <div>
+              <div class="f-title">MUSTAQIL O‘RGANISH</div>
+              <div class="f-desc">uchun eng yaxshi tanlov</div>
+            </div>
+          </li>
+        </ul>
+
+        <div class="learn-box">
+          <h2>Nima o‘rganasiz?</h2>
+          <ul class="learn-list">
+            <li>✓ Arab harflari va talaffuzi</li>
+            <li>✓ O‘qish va yozish</li>
+            <li>✓ Boshlang‘ich grammatika</li>
+            <li>✓ So‘z boyligini oshirish</li>
+            <li>✓ Amaliy mashqlar va testlar</li>
+          </ul>
         </div>
 
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a class="btn" href="#boglanish">Muallif bilan bog‘lanish</a>
+          <a class="btn btn-outline" href="#darslar">Onlayn darslar (tez kunda)</a>
+        </div>
       </div>
-    </section>
 
-    <!-- Online Lessons Section -->
-    <section id="darslar" class="py-12 bg-white border-y border-[#dce6e0] scroll-mt-20">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="max-w-2xl mb-8">
-          <h2 class="text-2xl sm:text-3xl font-black text-[#093d28] mb-2">
-            Onlayn darslar (keyingi bosqichda)
-          </h2>
-          <p class="text-sm sm:text-base text-[#4a5f54]">
-            Kitobdagi 100+ video/audio va QR materiallarga qo‘shimcha ravishda onlayn darslar sotuvi yo‘lga qo‘yiladi.
-          </p>
+      <div class="book-showcase">
+        <div class="book-img-wrap" id="bookWrap">
+          <img
+            id="bookImage"
+            src="img/savodim-lotin.jpg"
+            alt="SAVODIM arab tili kitobi muqovasi"
+            onload="this.parentElement.classList.add('has-photo')"
+            onerror="this.style.display='none'; this.parentElement.classList.remove('has-photo')"
+          />
+          <div class="book-fallback">
+            <div>
+              <div style="font-size: 0.82rem; color: #ffd97d; font-weight: 700; margin-bottom: 8px;">
+                216 BETLIK • A4 FORMAT
+              </div>
+              <div id="fallbackTitle" style="font-size: 2.3rem; font-weight: 900; line-height: 1.1;">
+                Savodim
+              </div>
+              <div id="fallbackTagline" style="font-style: italic; color: #cfe8dc; margin-top: 6px;">
+                bilan hammasi oson!
+              </div>
+            </div>
+            <div style="text-align: right; font-size: 3.4rem; color: #f5b935; line-height: 1;">
+              ض
+            </div>
+            <div style="font-size: 1.6rem; font-weight: 800; letter-spacing: 2px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 10px;">
+              سَوَادِي
+            </div>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <!-- Stage 1 -->
-          <div class="bg-[#f6f8f6] border border-[#dce6e0] rounded-2xl p-6 flex flex-col justify-between">
-            <div>
-              <div class="w-10 h-10 rounded-xl bg-[#e6f2ec] text-[#0f5c3e] font-extrabold flex items-center justify-center mb-4">
-                01
-              </div>
-              <h3 class="text-lg font-extrabold text-[#093d28] mb-2">
-                1-bosqich: Harflar va talaffuz
-              </h3>
-              <p class="text-sm text-[#4a5f54] leading-relaxed">
-                Noldan boshlovchilar uchun arab harflari, maxraj va o‘qish qoidalari bo‘yicha video darslar.
-              </p>
-            </div>
-            <div class="mt-5">
-              <span class="inline-block bg-[#fff5dc] border border-[#d49b27]/40 text-[#7c5300] text-xs font-extrabold px-3 py-1 rounded-full">
-                Tez kunda ochiladi
-              </span>
-            </div>
-          </div>
+        <div class="book-meta-strip">
+          <span id="activeEditionLabel">Tanlangan talqin: <strong>Lotin yozuvida</strong></span>
+          <span class="pages-coin">216 BETLIK</span>
+        </div>
+      </div>
+    </div>
 
-          <!-- Stage 2 -->
-          <div class="bg-[#f6f8f6] border border-[#dce6e0] rounded-2xl p-6 flex flex-col justify-between">
-            <div>
-              <div class="w-10 h-10 rounded-xl bg-[#e6f2ec] text-[#0f5c3e] font-extrabold flex items-center justify-center mb-4">
-                02
-              </div>
-              <h3 class="text-lg font-extrabold text-[#093d28] mb-2">
-                2-bosqich: Yozish va grammatika
-              </h3>
-              <p class="text-sm text-[#4a5f54] leading-relaxed">
-                So‘z yasash, boshlang‘ich grammatika va amaliy mashqlar bilan bilimlarni mustahkamlash.
-              </p>
-            </div>
-            <div class="mt-5">
-              <span class="inline-block bg-[#fff5dc] border border-[#d49b27]/40 text-[#7c5300] text-xs font-extrabold px-3 py-1 rounded-full">
-                Tez kunda
-              </span>
-            </div>
+    <section id="darslar">
+      <div class="container">
+        <h2 class="section-title">Onlayn darslar (keyingi bosqichda)</h2>
+        <p class="section-sub">
+          Kitobdagi 100+ video/audio va QR materiallarga qo‘shimcha ravishda onlayn darslar sotuvi yo‘lga qo‘yiladi.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>1-bosqich: Harflar va talaffuz</h3>
+            <p>Noldan boshlovchilar uchun arab harflari, maxraj va o‘qish qoidalari bo‘yicha darslar.</p>
+            <span class="tag-soon">Tez kunda ochiladi</span>
           </div>
-
-          <!-- Stage 3 -->
-          <div class="bg-[#f6f8f6] border border-[#dce6e0] rounded-2xl p-6 flex flex-col justify-between">
-            <div>
-              <div class="w-10 h-10 rounded-xl bg-[#e6f2ec] text-[#0f5c3e] font-extrabold flex items-center justify-center mb-4">
-                03
-              </div>
-              <h3 class="text-lg font-extrabold text-[#093d28] mb-2">
-                Onlayn darslarga yozilish
-              </h3>
-              <p class="text-sm text-[#4a5f54] leading-relaxed">
-                Kurs ochilganda birinchilardan xabar olish va to‘lov/dars havolasini olish uchun murojaat qiling.
-              </p>
-            </div>
-            <div class="mt-5">
-              <span class="inline-block bg-[#fff5dc] border border-[#d49b27]/40 text-[#7c5300] text-xs font-extrabold px-3 py-1 rounded-full">
-                Tez kunda • Ro‘yxat ochiq
-              </span>
-            </div>
+          <div class="card">
+            <h3>2-bosqich: Yozish va grammatika</h3>
+            <p>So‘z yasash, boshlang‘ich grammatika va amaliy mashqlar bilan mustahkamlash.</p>
+            <span class="tag-soon">Tayyorlanmoqda</span>
+          </div>
+          <div class="card">
+            <h3>Onlayn darslarga yozilish</h3>
+            <p>Kurs ochilganda birinchilardan xabar olish va to‘lov/dars havolasini olish uchun yozing.</p>
+            <span class="tag-soon">Oldindan ro‘yxat</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact Author Section -->
-    <section id="boglanish" class="py-12 sm:py-16 scroll-mt-20">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Form Column -->
-        <div class="lg:col-span-7">
-          <h2 class="text-2xl sm:text-3xl font-black text-[#093d28] mb-2">
-            Muallif bilan bog‘lanish
-          </h2>
-          <p class="text-sm sm:text-base text-[#4a5f54] mb-6">
-            Kitob buyurtmasi, hamkorlik yoki onlayn darslar bo‘yicha muallifga xabar yuboring.
-          </p>
+    <section id="boglanish">
+      <div class="container">
+        <h2 class="section-title">Muallif bilan bog‘lanish</h2>
+        <p class="section-sub">Kitob buyurtmasi, hamkorlik yoki onlayn darslar bo‘yicha muallifga (@Azamov_T) xabar yuboring.</p>
 
-          <form id="contactForm" class="bg-white border border-[#dce6e0] rounded-2xl p-5 sm:p-7 space-y-4 shadow-sm">
-            <div>
-              <label for="name" class="block text-sm font-bold text-[#122119] mb-1.5">
-                Ismingiz
-              </label>
-              <input
-                type="text"
-                id="name"
-                required
-                placeholder="Masalan: Dilshod"
-                class="w-full px-4 py-3 rounded-xl border border-[#dce6e0] focus:outline-none focus:border-[#0f5c3e] text-sm"
-              />
-            </div>
-
-            <div>
-              <label for="edition" class="block text-sm font-bold text-[#122119] mb-1.5">
-                Qaysi talqin qiziqtiryapti?
-              </label>
-              <select
-                id="edition"
-                class="w-full px-4 py-3 rounded-xl border border-[#dce6e0] focus:outline-none focus:border-[#0f5c3e] text-sm bg-white"
-              >
+        <div class="contact-grid">
+          <form id="contactForm">
+            <label>
+              Ismingiz
+              <input type="text" id="name" required placeholder="Masalan: Abdulaziz" />
+            </label>
+            <label>
+              Qaysi talqin qiziqtiryapti?
+              <select id="edition">
                 <option value="Lotin yozuvida">SAVODIM — Lotin yozuvida (216 bet)</option>
                 <option value="Kirill yozuvida">SAVODIM — Kirill yozuvida (216 bet)</option>
                 <option value="Ikkalasi / Onlayn darslar">Ikkalasi yoki onlayn darslar</option>
               </select>
-            </div>
-
-            <div>
-              <label for="contact" class="block text-sm font-bold text-[#122119] mb-1.5">
-                Telefon yoki Telegram username
-              </label>
-              <input
-                type="text"
-                id="contact"
-                required
-                placeholder="Masalan: +998 90 123 45 67 yoki @username"
-                class="w-full px-4 py-3 rounded-xl border border-[#dce6e0] focus:outline-none focus:border-[#0f5c3e] text-sm"
-              />
-            </div>
-
-            <div>
-              <label for="message" class="block text-sm font-bold text-[#122119] mb-1.5">
-                Xabaringiz
-              </label>
-              <textarea
-                id="message"
-                rows="3"
-                required
-                placeholder="Kitob soni, yetkazib berish shahri yoki savolingiz..."
-                class="w-full px-4 py-3 rounded-xl border border-[#dce6e0] focus:outline-none focus:border-[#0f5c3e] text-sm"
-              ></textarea>
-            </div>
-
-            <button
-              type="submit"
-              class="w-full sm:w-auto bg-[#0f5c3e] hover:bg-[#093d28] text-white font-bold px-6 py-3.5 rounded-xl shadow-sm transition cursor-pointer"
-            >
-              Telegram orqali muallifga yuborish
-            </button>
+            </label>
+            <label>
+              Telefon yoki Telegram username
+              <input type="text" id="contact" required placeholder="Masalan: 998998316117 yoki @username" />
+            </label>
+            <label>
+              Xabaringiz
+              <textarea id="message" rows="4" required placeholder="Masalan: 10 ta kitob kerak"></textarea>
+            </label>
+            <button class="btn" type="submit">Telegram orqali muallifga yuborish</button>
           </form>
-        </div>
 
-        <!-- Live Telegram Preview Card -->
-        <div class="lg:col-span-5 lg:mt-16">
-          <div class="bg-white border border-[#dce6e0] rounded-2xl p-5 sm:p-6 shadow-sm">
-            <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#dce6e0]">
-              <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-full bg-[#24A1DE] text-white flex items-center justify-center font-bold text-sm">
-                  TG
-                </div>
+          <div class="tg-preview-card">
+            <div class="tg-header">
+              <div class="tg-badge">
+                <span class="tg-icon">TG</span>
                 <div>
-                  <div class="text-sm font-extrabold text-[#122119]">Telegram xabar ko‘rinishi</div>
-                  <div class="text-xs text-[#4a5f54]">Formani yuborganda tayyorlanadigan matn</div>
+                  <div style="font-weight: 800; font-size: 0.95rem;">Telegram xabar ko‘rinishi</div>
+                  <div style="font-size: 0.8rem; color: var(--muted);">
+                    Manzil: <a href="https://t.me/Azamov_T" target="_blank" rel="noopener noreferrer" style="color: var(--green); font-weight: 700;">t.me/Azamov_T</a>
+                  </div>
                 </div>
               </div>
-              <span id="previewStatus" class="text-[11px] font-bold bg-[#e6f2ec] text-[#0f5c3e] px-2.5 py-1 rounded-full">
-                Namuna
-              </span>
+              <span class="tg-ready-pill">Yuborishga tayyor ✓</span>
             </div>
 
-            <!-- Chat Bubble -->
-            <div class="bg-[#eef7f2] border border-[#cde3d7] rounded-2xl rounded-tl-sm p-4 text-sm text-[#122119] whitespace-pre-line font-medium leading-relaxed" id="telegramPreviewBox">Assalomu alaykum! SAVODIM saytidan murojaat:
-Ism: Dilshod
-Talqin: Lotin yozuvida
-Aloqa: +998 90 123 45 67
-Xabar: 1 dona SAVODIM kitobiga buyurtma bermoqchi edim.</div>
-
-            <div class="mt-4 flex items-center justify-between gap-2">
-              <button
-                type="button"
-                onclick="copyPreviewText()"
-                class="text-xs font-bold text-[#0f5c3e] hover:underline cursor-pointer"
-              >
-                Matnni nusxalash
-              </button>
-              <span id="copyFeedback" class="text-xs font-semibold text-[#0f5c3e] hidden">
-                Nusxalandi ✓
-              </span>
-            </div>
+            <div class="tg-bubble" id="tgPreviewText"></div>
+            <button type="button" class="copy-btn" id="copyBtn" onclick="copyPreviewText()">
+              Matnni nusxalash
+            </button>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="bg-white border-t border-[#dce6e0] py-7 text-center text-sm text-[#4a5f54]">
-    <div class="max-w-6xl mx-auto px-4">
-      © <span id="year"></span> <strong>SAVODIM</strong>. Arab tilini noldan o‘rganish qo‘llanmasi.
+  <footer>
+    <div class="container">
+      © <span id="year"></span> SAVODIM. Arab tilini noldan o‘rganish qo‘llanmasi.
     </div>
   </footer>
 
   <script>
+    const AUTHOR_TELEGRAM = "Azamov_T";
+
     document.getElementById("year").textContent = new Date().getFullYear();
 
     function setScript(mode) {
       const isCyrillic = mode === "cyrillic";
-      const btnLatin = document.getElementById("btnLatin");
-      const btnCyrillic = document.getElementById("btnCyrillic");
-      const coverSurface = document.getElementById("bookCoverSurface");
-
-      if (isCyrillic) {
-        btnCyrillic.className = "px-4 py-2 rounded-xl text-sm font-bold transition bg-[#0f5c3e] text-white shadow-sm cursor-pointer";
-        btnLatin.className = "px-4 py-2 rounded-xl text-sm font-bold transition bg-[#f6f8f6] text-[#122119] hover:bg-[#e6f2ec] cursor-pointer";
-        coverSurface.classList.remove("emerald-cover");
-        coverSurface.classList.add("islamic-pattern");
-      } else {
-        btnLatin.className = "px-4 py-2 rounded-xl text-sm font-bold transition bg-[#0f5c3e] text-white shadow-sm cursor-pointer";
-        btnCyrillic.className = "px-4 py-2 rounded-xl text-sm font-bold transition bg-[#f6f8f6] text-[#122119] hover:bg-[#e6f2ec] cursor-pointer";
-        coverSurface.classList.remove("islamic-pattern");
-        coverSurface.classList.add("emerald-cover");
-      }
+      document.getElementById("btnLatin").classList.toggle("active", !isCyrillic);
+      document.getElementById("btnCyrillic").classList.toggle("active", isCyrillic);
 
       document.getElementById("scriptTitle").textContent = isCyrillic
         ? "KIRILL YOZUVDA"
         : "LOTIN YOZUVDA";
 
       document.getElementById("activeEditionLabel").innerHTML = isCyrillic
-        ? 'Tanlangan talqin: <strong class="text-[#093d28]">Kirill yozuvida</strong>'
-        : 'Tanlangan talqin: <strong class="text-[#093d28]">Lotin yozuvida</strong>';
+        ? "Tanlangan talqin: <strong>Kirill yozuvida</strong>"
+        : "Tanlangan talqin: <strong>Lotin yozuvida</strong>";
 
-      document.getElementById("coverMainTitle").textContent = isCyrillic
+      document.getElementById("fallbackTitle").textContent = isCyrillic
         ? "Саводим"
         : "Savodim";
 
-      document.getElementById("coverTagline").textContent = isCyrillic
+      document.getElementById("fallbackTagline").textContent = isCyrillic
         ? "билан ҳаммаси осон!"
         : "bilan hammasi oson!";
 
-      // Sync dropdown selection as well
-      document.getElementById("edition").value = isCyrillic
-        ? "Kirill yozuvida"
-        : "Lotin yozuvida";
+      const editionSelect = document.getElementById("edition");
+      editionSelect.value = isCyrillic ? "Kirill yozuvida" : "Lotin yozuvida";
 
-      updatePreviewBox(false);
+      const img = document.getElementById("bookImage");
+      img.style.display = "";
+      img.src = isCyrillic ? "img/savodim-kirill.jpg" : "img/savodim-lotin.jpg";
+
+      updatePreview();
     }
 
-    function updatePreviewBox(isSubmitted) {
-      const name = document.getElementById("name").value.trim() || "Dilshod";
+    function buildMessageText() {
+      const name = document.getElementById("name").value.trim() || "Abdulaziz";
       const edition = document.getElementById("edition").value;
-      const contact = document.getElementById("contact").value.trim() || "+998 90 123 45 67";
-      const message = document.getElementById("message").value.trim() || "1 dona SAVODIM kitobiga buyurtma bermoqchi edim.";
+      const contact = document.getElementById("contact").value.trim() || "998998316117";
+      const message = document.getElementById("message").value.trim() || "10 ta kitob kerak";
 
-      const formatted = `Assalomu alaykum! SAVODIM saytidan murojaat:\nIsm: ${name}\nTalqin: ${edition}\nAloqa: ${contact}\nXabar: ${message}`;
-      document.getElementById("telegramPreviewBox").textContent = formatted;
-
-      const statusBadge = document.getElementById("previewStatus");
-      if (isSubmitted) {
-        statusBadge.textContent = "Yuborishga tayyor ✓";
-        statusBadge.className = "text-[11px] font-bold bg-[#0f5c3e] text-white px-2.5 py-1 rounded-full";
-      }
+      return (
+        `Assalomu alaykum! SAVODIM saytidan murojaat:\n` +
+        `Ism: ${name}\n` +
+        `Talqin: ${edition}\n` +
+        `Aloqa: ${contact}\n` +
+        `Xabar: ${message}`
+      );
     }
 
-    // Live update preview while typing
+    function updatePreview() {
+      document.getElementById("tgPreviewText").textContent = buildMessageText();
+    }
+
+    function copyPreviewText() {
+      const text = buildMessageText();
+      const btn = document.getElementById("copyBtn");
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = "Nusxalandi ✓";
+        setTimeout(() => { btn.textContent = prev; }, 1800);
+      }).catch(() => {
+        btn.textContent = "Matnni qo‘lda belgilab nusxalang";
+      });
+    }
+
     ["name", "edition", "contact", "message"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", () => updatePreviewBox(false));
-      document.getElementById(id).addEventListener("change", () => updatePreviewBox(false));
+      document.getElementById(id).addEventListener("input", updatePreview);
+      document.getElementById(id).addEventListener("change", updatePreview);
     });
 
     document.getElementById("contactForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      updatePreviewBox(true);
-      document.getElementById("telegramPreviewBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      const encoded = encodeURIComponent(buildMessageText());
+      window.open(`https://t.me/${AUTHOR_TELEGRAM}?text=${encoded}`, "_blank", "noopener,noreferrer");
     });
 
-    function copyPreviewText() {
-      const text = document.getElementById("telegramPreviewBox").textContent;
-      const tempInput = document.createElement("textarea");
-      tempInput.value = text;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand("copy");
-      document.body.removeChild(tempInput);
-
-      const feedback = document.getElementById("copyFeedback");
-      feedback.classList.remove("hidden");
-      setTimeout(() => feedback.classList.add("hidden"), 2000);
-    }
+    updatePreview();
   </script>
 </body>
 </html>
