@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://toxirmalik.github.io/savodim/sitemap.xml
