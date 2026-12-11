@@ -10,17 +10,22 @@
   />
   <style>
     :root {
-      --bg: #f6f8f6;
+      --bg: #f3f7f4;
       --surface: #ffffff;
-      --text: #122119;
-      --muted: #4a5f54;
-      --green: #0f5c3e;
-      --green-dark: #093d28;
-      --green-soft: #e6f2ec;
-      --gold: #d49b27;
-      --gold-soft: #fff5dc;
-      --border: #dce6e0;
-      --radius: 16px;
+      --surface-glass: rgba(255, 255, 255, 0.82);
+      --text: #0f1f17;
+      --muted: #4b6156;
+      --green: #0d5c3e;
+      --green-light: #158057;
+      --green-dark: #073825;
+      --green-soft: #e4f2eb;
+      --gold: #d99b26;
+      --gold-light: #ffd97d;
+      --gold-soft: #fff6df;
+      --border: rgba(15, 92, 62, 0.14);
+      --shadow-sm: 0 8px 24px rgba(10, 56, 38, 0.06);
+      --shadow-lg: 0 24px 54px rgba(10, 56, 38, 0.14);
+      --radius: 18px;
     }
 
     * {
@@ -35,31 +40,49 @@
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 8% 6%, rgba(21, 128, 87, 0.11), transparent 34%),
+        radial-gradient(circle at 92% 18%, rgba(217, 155, 38, 0.11), transparent 32%),
+        var(--bg);
       color: var(--text);
       line-height: 1.6;
+      overflow-x: hidden;
     }
 
     .container {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
+    /* Scroll progress bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green), var(--gold));
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    /* Header */
     header {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 40;
     }
 
     .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 68px;
+      min-height: 72px;
       gap: 14px;
       flex-wrap: wrap;
     }
@@ -69,219 +92,363 @@
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      color: var(--green);
-      font-weight: 800;
+      color: var(--green-dark);
+      font-weight: 900;
+      font-size: 1.3rem;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
       font-size: 1.25rem;
+      box-shadow: 0 6px 16px rgba(13, 92, 62, 0.25);
     }
 
     .brand-badge {
-      background: var(--green);
-      color: #fff;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid var(--border);
       font-size: 0.72rem;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .nav-links {
       display: flex;
-      gap: 20px;
+      gap: 24px;
       flex-wrap: wrap;
     }
 
     .nav-links a {
+      position: relative;
       text-decoration: none;
       color: var(--text);
       font-weight: 600;
       font-size: 0.94rem;
+      padding: 4px 0;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--green);
+      transition: width 0.25s ease;
     }
 
     .nav-links a:hover {
       color: var(--green);
     }
 
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Buttons */
     .btn {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      background: var(--green);
+      background: linear-gradient(135deg, var(--green-light), var(--green-dark));
       color: #fff;
-      padding: 12px 20px;
-      border-radius: 10px;
+      padding: 13px 22px;
+      border-radius: 12px;
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       border: none;
       cursor: pointer;
-      transition: 0.2s ease;
+      box-shadow: 0 10px 24px rgba(13, 92, 62, 0.22);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
     }
 
     .btn:hover {
-      background: var(--green-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(13, 92, 62, 0.3);
+    }
+
+    .btn:hover::before {
+      left: 130%;
     }
 
     .btn-outline {
-      background: transparent;
-      color: var(--green);
-      border: 1.5px solid var(--green);
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--green-dark);
+      border: 1.5px solid rgba(13, 92, 62, 0.35);
+      box-shadow: none;
     }
 
     .btn-outline:hover {
       background: var(--green-soft);
+      box-shadow: 0 8px 20px rgba(13, 92, 62, 0.1);
     }
 
+    /* Hero */
     .hero {
-      padding: 46px 0 36px;
+      padding: 48px 0 36px;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 32px;
+      gap: 36px;
       align-items: center;
     }
 
     .top-pill {
-      display: inline-block;
-      background: var(--green);
-      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--green-dark);
+      border: 1px solid var(--border);
       font-weight: 800;
       font-size: 0.82rem;
-      letter-spacing: 0.5px;
-      padding: 6px 14px;
+      letter-spacing: 0.4px;
+      padding: 7px 14px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green-light);
+      box-shadow: 0 0 0 0 rgba(21, 128, 87, 0.6);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(21, 128, 87, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(21, 128, 87, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(21, 128, 87, 0); }
     }
 
     h1 {
-      font-size: 2.4rem;
-      line-height: 1.15;
+      font-size: 2.75rem;
+      line-height: 1.1;
       color: var(--green-dark);
+      letter-spacing: -0.5px;
       margin-bottom: 10px;
     }
 
     .hero-sub {
       display: inline-block;
-      background: var(--green-dark);
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
       color: #fff;
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-size: 1rem;
+      font-weight: 800;
+      padding: 7px 16px;
+      border-radius: 10px;
+      font-size: 1.05rem;
       margin-bottom: 12px;
+      box-shadow: 0 8px 20px rgba(13, 92, 62, 0.2);
     }
 
     .hero-level {
       color: var(--muted);
       font-weight: 600;
+      font-size: 1.02rem;
       margin-bottom: 18px;
     }
 
+    /* Script Switcher */
     .switch-row {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
     }
 
     .switch-btn {
-      padding: 8px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
+      border: none;
+      background: transparent;
+      color: var(--muted);
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       cursor: pointer;
+      transition: all 0.25s ease;
     }
 
     .switch-btn.active {
-      background: var(--green);
+      background: linear-gradient(135deg, var(--green-light), var(--green-dark));
       color: #fff;
-      border-color: var(--green);
+      box-shadow: 0 6px 14px rgba(13, 92, 62, 0.25);
     }
 
+    /* Feature Grid */
     .feature-list {
       list-style: none;
       display: grid;
-      gap: 10px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
       margin-bottom: 22px;
     }
 
     .feature-list li {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
+      border-radius: 14px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .feature-list li:hover {
+      transform: translateY(-3px);
+      border-color: rgba(13, 92, 62, 0.35);
+      box-shadow: 0 12px 26px rgba(10, 56, 38, 0.1);
     }
 
     .f-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: var(--green);
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--green-light), var(--green-dark));
       color: #fff;
       display: grid;
       place-items: center;
       font-weight: 800;
+      font-size: 0.88rem;
       flex-shrink: 0;
     }
 
     .f-title {
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--text);
     }
 
     .f-desc {
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       color: var(--muted);
     }
 
+    /* Learn Box */
     .learn-box {
-      background: var(--green);
+      background: linear-gradient(145deg, var(--green), var(--green-dark));
       color: #fff;
       border-radius: var(--radius);
-      padding: 18px 20px;
-      margin-bottom: 22px;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 14px 32px rgba(9, 61, 40, 0.22);
     }
 
     .learn-box h2 {
-      font-size: 1rem;
-      letter-spacing: 0.4px;
-      margin-bottom: 10px;
+      font-size: 0.96rem;
+      letter-spacing: 0.6px;
+      margin-bottom: 12px;
+      color: var(--gold-light);
       text-transform: uppercase;
     }
 
     .learn-list {
       list-style: none;
       display: grid;
-      gap: 6px;
-      font-size: 0.95rem;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 14px;
+      font-size: 0.93rem;
     }
 
+    /* 3D Book Showcase */
     .book-showcase {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 14px 32px rgba(15, 92, 62, 0.1);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
       text-align: center;
+      perspective: 1100px;
+    }
+
+    .showcase-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .mini-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .book-stage {
+      animation: floatBook 5.5s ease-in-out infinite;
+    }
+
+    @keyframes floatBook {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
     }
 
     .book-img-wrap {
       position: relative;
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
-      background: linear-gradient(155deg, #0d5c3e, #062b1c);
-      min-height: 410px;
+      background: linear-gradient(155deg, #0f6846, #062b1c);
+      min-height: 420px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 28px 22px;
+      padding: 28px 24px;
       color: #fff;
+      box-shadow:
+        -10px 14px 28px rgba(6, 43, 28, 0.34),
+        inset 6px 0 12px rgba(255, 255, 255, 0.14);
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .book-img-wrap.flipping {
+      transform: rotateY(16deg) scale(0.97);
+    }
+
+    .book-shine {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.22), transparent 58%);
+      pointer-events: none;
+      z-index: 3;
     }
 
     .book-img-wrap img {
@@ -297,6 +464,7 @@
       position: relative;
       z-index: 2;
       height: 100%;
+      min-height: 364px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -312,7 +480,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 16px;
       padding-top: 14px;
       border-top: 1px solid var(--border);
       font-size: 0.88rem;
@@ -325,24 +493,61 @@
       border: 1px solid var(--gold);
       color: #7c5300;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       font-size: 0.8rem;
     }
 
+    /* Animated Stats Strip */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 14px 0 24px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .stat-num {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--green-dark);
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* Sections */
     section {
-      padding: 42px 0;
+      padding: 44px 0;
     }
 
     .section-title {
-      font-size: 1.65rem;
+      font-size: 1.75rem;
       color: var(--green-dark);
       margin-bottom: 6px;
     }
 
     .section-sub {
       color: var(--muted);
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .grid-3 {
@@ -355,12 +560,20 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 36px rgba(10, 56, 38, 0.11);
+      border-color: rgba(13, 92, 62, 0.35);
     }
 
     .card h3 {
       margin-bottom: 8px;
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       color: var(--green-dark);
     }
 
@@ -371,15 +584,16 @@
 
     .tag-soon {
       display: inline-block;
-      margin-top: 12px;
+      margin-top: 14px;
       font-size: 0.8rem;
       font-weight: 700;
       background: var(--gold-soft);
       color: #7c5300;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
     }
 
+    /* Contact & Telegram Live Preview */
     .contact-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -394,6 +608,7 @@
       padding: 24px;
       display: grid;
       gap: 14px;
+      box-shadow: var(--shadow-sm);
     }
 
     label {
@@ -405,12 +620,20 @@
 
     input, select, textarea {
       width: 100%;
-      padding: 11px 14px;
+      padding: 12px 14px;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 11px;
       font-family: inherit;
       font-size: 0.95rem;
+      background: #fbfdfb;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
       background: #fff;
+      border-color: var(--green);
+      box-shadow: 0 0 0 4px rgba(13, 92, 62, 0.12);
     }
 
     .tg-preview-card {
@@ -418,6 +641,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 22px;
+      box-shadow: var(--shadow-sm);
     }
 
     .tg-header {
@@ -436,15 +660,16 @@
     }
 
     .tg-icon {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      background: #2481cc;
+      background: linear-gradient(135deg, #2ca5e0, #1c7bb8);
       color: #fff;
       font-weight: 800;
       font-size: 0.85rem;
       display: grid;
       place-items: center;
+      box-shadow: 0 6px 14px rgba(36, 129, 204, 0.28);
     }
 
     .tg-ready-pill {
@@ -452,15 +677,15 @@
       color: #fff;
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
     }
 
     .tg-bubble {
       background: var(--green-soft);
       border: 1px solid #cce3d7;
-      border-radius: 12px;
-      padding: 14px;
+      border-radius: 14px;
+      padding: 15px;
       white-space: pre-line;
       font-size: 0.9rem;
       color: var(--text);
@@ -481,32 +706,56 @@
       text-decoration: underline;
     }
 
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     footer {
       border-top: 1px solid var(--border);
-      padding: 26px 0;
+      padding: 28px 0;
       margin-top: 28px;
       text-align: center;
       color: var(--muted);
       font-size: 0.9rem;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .hero, .grid-3, .contact-grid {
         grid-template-columns: 1fr;
       }
+      .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
       h1 {
-        font-size: 1.9rem;
+        font-size: 2.1rem;
       }
       .nav-links {
         display: none;
       }
     }
+
+    @media (max-width: 540px) {
+      .feature-list, .learn-list {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
   <header>
     <div class="container nav">
       <a class="brand" href="#">
+        <span class="brand-logo">ض</span>
         <span>SAVODIM</span>
         <span class="brand-badge">ENG OSON USULDA</span>
       </a>
@@ -521,8 +770,11 @@
 
   <main>
     <div class="container hero">
-      <div>
-        <span class="top-pill">ENG OSON USULDA • 216 BETLIK</span>
+      <div class="reveal visible">
+        <span class="top-pill">
+          <span class="pulse-dot"></span>
+          ENG OSON USULDA • 216 BETLIK
+        </span>
         <h1>ARAB TILINI</h1>
         <div class="hero-sub">NOLDAN O‘RGANING!</div>
         <p class="hero-level">Boshlang‘ich arab tili 0 dan A+ gacha</p>
@@ -552,7 +804,7 @@
             </div>
           </li>
           <li>
-            <span class="f-icon" id="scriptIcon">ض</span>
+            <span class="f-icon">ض</span>
             <div>
               <div class="f-title" id="scriptTitle">LOTIN YOZUVDA</div>
               <div class="f-desc">tushuntirilgan</div>
@@ -598,44 +850,73 @@
         </div>
       </div>
 
-      <div class="book-showcase">
-        <div class="book-img-wrap" id="bookWrap">
-          <img
-            id="bookImage"
-            src="img/savodim-lotin.jpg"
-            alt="SAVODIM arab tili kitobi muqovasi"
-            onload="this.parentElement.classList.add('has-photo')"
-            onerror="this.style.display='none'; this.parentElement.classList.remove('has-photo')"
-          />
-          <div class="book-fallback">
-            <div>
-              <div style="font-size: 0.82rem; color: #ffd97d; font-weight: 700; margin-bottom: 8px;">
-                216 BETLIK • A4 FORMAT
+      <div class="book-showcase reveal visible" id="showcaseCard">
+        <div class="showcase-top">
+          <span class="mini-tag">MUALLIFLIK QO‘LLANMASI</span>
+          <span class="pages-coin">216 BETLIK</span>
+        </div>
+
+        <div class="book-stage">
+          <div class="book-img-wrap" id="bookWrap">
+            <div class="book-shine"></div>
+            <img
+              id="bookImage"
+              src="img/savodim-lotin.jpg"
+              alt="SAVODIM arab tili kitobi muqovasi"
+              onload="this.parentElement.classList.add('has-photo')"
+              onerror="this.style.display='none'; this.parentElement.classList.remove('has-photo')"
+            />
+            <div class="book-fallback">
+              <div>
+                <div style="font-size: 0.8rem; color: #ffd97d; font-weight: 800; margin-bottom: 8px; letter-spacing: 0.5px;">
+                  A4 FORMAT • QR VIDEO &amp; AUDIO
+                </div>
+                <div id="fallbackTitle" style="font-size: 2.5rem; font-weight: 900; line-height: 1.05;">
+                  Savodim
+                </div>
+                <div id="fallbackTagline" style="font-style: italic; color: #d4eee2; margin-top: 6px; font-size: 1.05rem;">
+                  bilan hammasi oson!
+                </div>
               </div>
-              <div id="fallbackTitle" style="font-size: 2.3rem; font-weight: 900; line-height: 1.1;">
-                Savodim
+              <div style="text-align: right; font-size: 4rem; color: #f5b935; line-height: 1; text-shadow: 0 8px 20px rgba(0,0,0,0.28);">
+                ض
               </div>
-              <div id="fallbackTagline" style="font-style: italic; color: #cfe8dc; margin-top: 6px;">
-                bilan hammasi oson!
+              <div style="font-size: 1.7rem; font-weight: 800; letter-spacing: 2px; border-top: 1px solid rgba(255,255,255,0.22); padding-top: 12px;">
+                سَوَادِي
               </div>
-            </div>
-            <div style="text-align: right; font-size: 3.4rem; color: #f5b935; line-height: 1;">
-              ض
-            </div>
-            <div style="font-size: 1.6rem; font-weight: 800; letter-spacing: 2px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 10px;">
-              سَوَادِي
             </div>
           </div>
         </div>
 
         <div class="book-meta-strip">
           <span id="activeEditionLabel">Tanlangan talqin: <strong>Lotin yozuvida</strong></span>
-          <span class="pages-coin">216 BETLIK</span>
+          <span style="font-weight: 700; color: var(--green);">0 → A+</span>
         </div>
       </div>
     </div>
 
-    <section id="darslar">
+    <div class="container">
+      <div class="stats-bar reveal">
+        <div class="stat-card">
+          <div class="stat-num" data-target="216">216</div>
+          <div class="stat-label">Betlik to‘liq qo‘llanma</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" data-target="100" data-suffix="+">100+</div>
+          <div class="stat-label">Video va audio darslar</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">A4</div>
+          <div class="stat-label">Katta format, yirik shrift</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2 xil</div>
+          <div class="stat-label">Lotin va Kirill talqinlar</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="darslar" class="reveal">
       <div class="container">
         <h2 class="section-title">Onlayn darslar (keyingi bosqichda)</h2>
         <p class="section-sub">
@@ -661,7 +942,7 @@
       </div>
     </section>
 
-    <section id="boglanish">
+    <section id="boglanish" class="reveal">
       <div class="container">
         <h2 class="section-title">Muallif bilan bog‘lanish</h2>
         <p class="section-sub">Kitob buyurtmasi, hamkorlik yoki onlayn darslar bo‘yicha muallifga (@Azamov_T) xabar yuboring.</p>
@@ -723,40 +1004,94 @@
 
   <script>
     const AUTHOR_TELEGRAM = "Azamov_T";
-
     document.getElementById("year").textContent = new Date().getFullYear();
 
+    // Scroll progress indicator
+    window.addEventListener("scroll", () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      document.getElementById("scrollProgress").style.width = `${pct}%`;
+    }, { passive: true });
+
+    // Subtle 3D tilt on book cover
+    const showcaseCard = document.getElementById("showcaseCard");
+    const bookWrap = document.getElementById("bookWrap");
+    showcaseCard.addEventListener("mousemove", (e) => {
+      const rect = showcaseCard.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      bookWrap.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 10}deg)`;
+    });
+    showcaseCard.addEventListener("mouseleave", () => {
+      bookWrap.style.transform = "rotateY(0deg) rotateX(0deg)";
+    });
+
+    // Latin / Cyrillic switch with 3D flip animation
     function setScript(mode) {
       const isCyrillic = mode === "cyrillic";
       document.getElementById("btnLatin").classList.toggle("active", !isCyrillic);
       document.getElementById("btnCyrillic").classList.toggle("active", isCyrillic);
 
-      document.getElementById("scriptTitle").textContent = isCyrillic
-        ? "KIRILL YOZUVDA"
-        : "LOTIN YOZUVDA";
+      bookWrap.classList.add("flipping");
+      setTimeout(() => {
+        document.getElementById("scriptTitle").textContent = isCyrillic
+          ? "KIRILL YOZUVDA"
+          : "LOTIN YOZUVDA";
 
-      document.getElementById("activeEditionLabel").innerHTML = isCyrillic
-        ? "Tanlangan talqin: <strong>Kirill yozuvida</strong>"
-        : "Tanlangan talqin: <strong>Lotin yozuvida</strong>";
+        document.getElementById("activeEditionLabel").innerHTML = isCyrillic
+          ? "Tanlangan talqin: <strong>Kirill yozuvida</strong>"
+          : "Tanlangan talqin: <strong>Lotin yozuvida</strong>";
 
-      document.getElementById("fallbackTitle").textContent = isCyrillic
-        ? "Саводим"
-        : "Savodim";
+        document.getElementById("fallbackTitle").textContent = isCyrillic
+          ? "Саводим"
+          : "Savodim";
 
-      document.getElementById("fallbackTagline").textContent = isCyrillic
-        ? "билан ҳаммаси осон!"
-        : "bilan hammasi oson!";
+        document.getElementById("fallbackTagline").textContent = isCyrillic
+          ? "билан ҳаммаси осон!"
+          : "bilan hammasi oson!";
 
-      const editionSelect = document.getElementById("edition");
-      editionSelect.value = isCyrillic ? "Kirill yozuvida" : "Lotin yozuvida";
+        document.getElementById("edition").value = isCyrillic
+          ? "Kirill yozuvida"
+          : "Lotin yozuvida";
 
-      const img = document.getElementById("bookImage");
-      img.style.display = "";
-      img.src = isCyrillic ? "img/savodim-kirill.jpg" : "img/savodim-lotin.jpg";
+        const img = document.getElementById("bookImage");
+        img.style.display = "";
+        img.src = isCyrillic ? "img/savodim-kirill.jpg" : "img/savodim-lotin.jpg";
 
-      updatePreview();
+        updatePreview();
+        bookWrap.classList.remove("flipping");
+      }, 170);
     }
 
+    // Scroll reveal & number counter
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("visible");
+
+        entry.target.querySelectorAll("[data-target]").forEach((el) => {
+          if (el.dataset.animated) return;
+          el.dataset.animated = "1";
+          const target = parseInt(el.dataset.target, 10);
+          const suffix = el.dataset.suffix || "";
+          let current = 0;
+          const step = Math.max(1, Math.ceil(target / 32));
+          const timer = setInterval(() => {
+            current += step;
+            if (current >= target) {
+              el.textContent = target + suffix;
+              clearInterval(timer);
+            } else {
+              el.textContent = current + suffix;
+            }
+          }, 24);
+        });
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // Telegram live preview & submit
     function buildMessageText() {
       const name = document.getElementById("name").value.trim() || "Abdulaziz";
       const edition = document.getElementById("edition").value;
